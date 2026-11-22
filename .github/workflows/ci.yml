@@ -26,13 +26,6 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Checkout instructor-controlled evaluation files
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository }}
-          ref: main
-          path: instructor-evaluation
-
       - name: Show submission identity
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
@@ -105,11 +98,11 @@ jobs:
           exit 1
 
       - name: Install test dependencies
-        working-directory: instructor-evaluation/tests
+        working-directory: tests
         run: npm install
 
       - name: Run API and Redis tests
-        working-directory: instructor-evaluation/tests
+        working-directory: tests
         env:
           BASE_URL: http://localhost:3000
           NODE_OPTIONS: --experimental-vm-modules
@@ -144,7 +137,7 @@ jobs:
         with:
           name: docker-practical-results-${{ github.run_id }}
           path: |
-            instructor-evaluation/tests/test-results.json
+            tests/test-results.json
             evaluation-output/
           if-no-files-found: ignore
           retention-days: 30
